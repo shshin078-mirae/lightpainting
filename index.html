@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b142a"><title>반짝이는 겨울밤 · 손인식 미디어아트</title>
+<style>
+:root{color-scheme:dark;--bg:#091124;--panel:#15223a;--border:#34445e;--ink:#f5f7ff;--muted:#a5b9d5;--mint:#a5f5dd;--gold:#ffe3a0}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 45% -20%,#273b62 0,transparent 64%),var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--border);background:#21314b;border-radius:12px;min-height:46px;font-weight:750;padding:10px 15px;white-space:nowrap;transition:background .15s,border-color .15s,transform .15s}button:hover{background:#314563}button:active{transform:scale(.98)}button:focus-visible{outline:3px solid #ffe3a0;outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed}button[aria-pressed=true]{border-color:#b4f6e1;background:#294b56;box-shadow:inset 0 0 0 1px #b4f6e1}button.primary{background:var(--mint);border-color:var(--mint);color:#103535}button.primary:hover{background:#c8ffec}button.danger{color:#ffcacb}.app{max-width:1720px;margin:auto;padding:18px 26px 20px}.header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:15px}.brand{display:flex;align-items:center;gap:13px}.brand-symbol{font-size:33px;color:var(--gold);text-shadow:0 0 25px #f4c56e}.kicker{color:#b0d4ed;font-size:12px;letter-spacing:.15em;font-weight:800;margin:0 0 4px}h1{font-size:clamp(25px,3.4vw,37px);letter-spacing:-.055em;line-height:1.12;margin:0}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.stage{position:relative;isolation:isolate;overflow:hidden;border:1px solid #536984;border-radius:19px;background:#07152b;box-shadow:0 12px 55px #0007;aspect-ratio:16/9;max-height:calc(100dvh - 250px);width:min(100%,calc((100dvh - 250px) * 16 / 9));margin:auto}.stage canvas{display:block;width:100%;height:100%;object-fit:contain;touch-action:none;cursor:crosshair}.stage:fullscreen{border:0;border-radius:0;max-height:none;width:100vw;height:100dvh;aspect-ratio:auto;background:#040a14}.stage:fullscreen canvas{width:100%;height:100%}.overlay{position:absolute;top:15px;left:15px;right:15px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;pointer-events:none}.status{display:flex;align-items:center;gap:9px;background:#0a1629de;border:1px solid #54708e8a;padding:9px 14px;border-radius:99px;font-size:clamp(12px,1.35vw,17px);font-weight:750;max-width:76%;box-shadow:0 3px 18px #0003}.status-dot{width:10px;height:10px;border-radius:100%;background:#94d1f0;flex-shrink:0}.status[data-state=live] .status-dot{background:#9bf9ba;box-shadow:0 0 10px #9bf9ba}.status[data-state=error] .status-dot{background:#ffb49e}.stage-actions{pointer-events:auto;display:flex;gap:8px}.stage-actions button{background:#101d35dd;min-height:39px;padding:8px 11px;font-size:13px}.preview{position:absolute;z-index:2;top:62px;right:15px;width:clamp(104px,16%,180px);aspect-ratio:16/9;border:2px solid #a2e5d1;border-radius:12px;overflow:hidden;background:#0b1629;box-shadow:0 6px 25px #0005;pointer-events:none}.preview[hidden]{display:none}.preview-media{position:absolute;inset:0;background:#07101d;overflow:hidden}.preview-media video,.preview-media canvas,.stage:fullscreen .preview-media canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;transform:scaleX(-1);display:block;pointer-events:none}.preview-media #previewArt{display:none;transform:none;object-fit:fill}
+.preview[data-background=art] .preview-media video{visibility:hidden}
+.preview[data-background=art] .preview-media #previewArt{display:block}
+.preview-mode{position:absolute;z-index:2;top:3px;right:3px;pointer-events:auto;background:#071529e8;color:#ecf8ff;border:1px solid #c3e8de9c;border-radius:7px;font-size:clamp(10px,.85vw,12px);font-weight:750;padding:4px 6px;min-height:24px;line-height:1.15;box-shadow:0 2px 7px #0006}
+.preview-mode[aria-pressed=true]{background:#294b56;border-color:#b4f6e1}
+.stage:fullscreen .preview{width:clamp(125px,16%,215px)}.preview-label{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:4px;color:#e0ffe9;font-size:clamp(10px,.8vw,12px);font-weight:750;background:#081323bc;padding:3px 5px;text-align:center;white-space:nowrap}.preview-label::before{content:"";width:7px;height:7px;border-radius:50%;background:#9db2cb;flex-shrink:0}.preview[data-tracked=true] .preview-label::before{background:#8af7bf;box-shadow:0 0 7px #8af7bf}.controls{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-top:13px;flex-wrap:wrap}.control-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.control-group .label{color:var(--muted);font-size:12px;font-weight:700;margin-right:2px}.swatch{width:43px;min-width:43px;min-height:43px;border-radius:50%;padding:5px;background:#1a2a41;display:grid;place-items:center}.swatch span{display:block;width:23px;height:23px;background:var(--c);border-radius:50%;box-shadow:0 0 13px var(--c)}.swatch[aria-pressed=true]{border:2px solid #fff;box-shadow:0 0 12px #effbff55}.guide{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}.gesture{min-width:0;padding:10px 13px;border-radius:12px;border:1px solid #2c405b;background:#15233b;display:flex;align-items:center;gap:10px}.gesture b{font-size:clamp(13px,1.5vw,17px);display:block;letter-spacing:-.035em}.gesture small{color:var(--muted);font-size:12px;display:block;margin-top:2px}.hand{font-size:clamp(22px,3vw,34px);line-height:1.1;white-space:nowrap}.gesture.active{border-color:#b6f5e1;background:#203b46}.help{margin:10px 2px 0;font-size:12px;color:var(--muted);line-height:1.6}.help summary{cursor:pointer;font-weight:700;color:#c5d9f0}.help p{margin:6px 0 0}.notice{position:fixed;z-index:100;bottom:22px;left:50%;transform:translateX(-50%);max-width:calc(100% - 30px);padding:12px 20px;background:#d5ffeb;color:#10362b;border-radius:12px;font-weight:750;box-shadow:0 5px 25px #0006;text-align:center}.notice[hidden]{display:none}@media(max-width:850px){.app{padding:13px 12px}.header{align-items:flex-start}.top-actions{justify-content:flex-end}.top-actions button{font-size:13px;padding:8px 10px}.stage{max-height:none;width:100%}.guide{grid-template-columns:repeat(2,1fr)}.gesture{padding:8px}.controls{gap:8px}.control-group{gap:6px}button{padding:9px 11px}.status{padding:7px 11px}.overlay{top:8px;left:8px;right:8px}.preview{top:54px;right:8px;width:clamp(96px,18%,145px)}.stage:fullscreen .preview{width:clamp(105px,18%,170px)}}@media(max-width:480px){.header{flex-direction:column}.top-actions{width:100%;justify-content:stretch}.top-actions button{flex:1}.brand-symbol{font-size:26px}.stage{border-radius:11px}.stage-actions button{min-height:29px;font-size:11px;padding:5px}.control-group .label{display:none}.control-group button{font-size:13px}.status{font-size:11px}.guide{gap:6px}.gesture small{font-size:11px}}@media(min-width:900px) and (max-height:800px){.app{padding:12px 22px}.header{margin-bottom:9px}.stage{max-height:calc(100dvh - 208px);width:min(100%,calc((100dvh - 208px) * 16 / 9))}.guide{margin-top:8px}.gesture{padding:7px 12px}.controls{margin-top:9px}}
+
+/* Same palette and selected color in normal and full-screen modes. */
+.color-palette{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.palette-current{display:flex;flex-direction:column;gap:2px;min-width:52px;font-size:12px;color:#c3d4e8;white-space:nowrap}
+.palette-current b{font-size:16px;line-height:1.15;color:var(--selected,#56e6ff);font-weight:850;text-shadow:0 0 8px #000}
+.palette-swatches{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.color-palette .swatch{width:39px;min-width:39px;min-height:39px;height:39px;padding:4px;border:1px solid #7490ac75;border-radius:50%;position:relative;background:#15253b}
+.color-palette .swatch span{width:25px;height:25px;box-shadow:0 0 8px color-mix(in srgb,var(--c),transparent 40%)}
+.color-palette .swatch[aria-pressed=true]{border:2px solid #fff;box-shadow:0 0 0 2px var(--c),0 0 12px var(--c);background:#29405b}
+.color-palette .swatch[aria-pressed=true]::after{content:"✓";position:absolute;color:#071326;font-size:16px;font-weight:950;left:50%;top:50%;transform:translate(-50%,-50%);text-shadow:0 0 1px #fff}
+.palette-stage{display:none;position:absolute;z-index:3;bottom:16px;left:16px;max-width:calc(100% - 32px);padding:12px 15px;background:#081729e8;border:1px solid #6e8da8aa;border-radius:19px;box-shadow:0 8px 23px #0005}
+.stage:fullscreen .palette-stage{display:flex}
+.stage:fullscreen .palette-stage .swatch{width:47px;min-width:47px;min-height:47px;height:47px}
+.stage:fullscreen .palette-stage .swatch span{width:31px;height:31px}
+.stage:fullscreen .palette-current{min-width:65px;font-size:14px}
+.stage:fullscreen .palette-current b{font-size:19px}
+
+@media(max-width:850px){.color-palette .swatch{width:36px;min-width:36px;min-height:36px;height:36px}.color-palette .swatch span{width:23px;height:23px}.palette-main{gap:6px}.stage:fullscreen .palette-stage{bottom:8px;left:8px;max-width:calc(100% - 16px);padding:8px 10px}.stage:fullscreen .palette-stage .swatch{width:39px;min-width:39px;min-height:39px;height:39px}.stage:fullscreen .palette-stage .swatch span{width:25px;height:25px}}
+@media(max-width:480px){.preview{top:42px;width:clamp(85px,21%,110px)}.stage:fullscreen .preview{width:clamp(92px,21%,130px)}.preview-label{font-size:9px;padding:2px 3px}.preview-mode{font-size:9px;padding:3px 4px;min-height:19px;top:2px;right:2px}.palette-main{width:100%}.palette-swatches{gap:4px}.palette-current{min-width:45px}.palette-current b{font-size:14px}}
+/* Named artwork export */
+.stage-actions #stageSaveBtn{display:none}
+.stage:fullscreen .stage-actions #stageSaveBtn{display:inline-flex;align-items:center;gap:4px}
+.save-dialog{width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border:1px solid #8db6ca;border-radius:19px;background:#14243d;color:#f5f7ff;padding:24px;box-shadow:0 20px 80px #000a;overflow:auto}
+.save-dialog::backdrop{background:#040a16b8}
+.save-dialog h2{margin:0 0 8px;font-size:25px;letter-spacing:-.04em}
+.save-dialog p{margin:0 0 20px;font-size:15px;line-height:1.5;color:#c5d8ec}
+.save-dialog label{display:block;margin:0 0 7px;font-size:14px;font-weight:750;color:#e0f6f2}
+.save-dialog input{font:inherit;font-size:20px;width:100%;padding:13px 14px;border:1px solid #8aa9bf;border-radius:12px;background:#0b172b;color:white;outline:none}
+.save-dialog input:focus{border-color:#a5f5dd;box-shadow:0 0 0 3px #a5f5dd38}
+.save-dialog .save-actions{display:flex;gap:10px;margin-top:20px}
+.save-dialog .save-actions button{flex:1;font-size:16px}
+</style></head>
+<body><main class="app">
+<header class="header"><div class="brand"><span class="brand-symbol" aria-hidden="true">✦</span><div><p class="kicker">겨울 빛 놀이터</p><h1>반짝이는 겨울밤</h1></div></div><div class="top-actions"><button id="cameraBtn" class="primary">📷 손인식 시작</button><button id="pointerBtn" aria-pressed="true">🖱️ 마우스 · 터치</button><button id="saveBtn">⬇ 작품 저장</button></div></header>
+<section class="stage" id="stage" aria-label="겨울밤 미디어아트 화면">
+<canvas id="art" width="1600" height="900" aria-label="겨울 숲에 빛을 그리는 창작 화면"></canvas>
+<dialog id="saveDialog" class="save-dialog" aria-labelledby="saveTitle"><form id="saveForm"><h2 id="saveTitle">작품 저장</h2><p>작품을 만든 친구나 반 이름을 적어 주세요.</p><label for="artName">이름</label><input id="artName" type="text" maxlength="40" placeholder="이름을 입력해 주세요" required autocomplete="off" autofocus><div class="save-actions"><button id="cancelSave" type="button">취소</button><button class="primary" type="submit">PNG 저장</button></div></form></dialog>
+<div class="overlay"><div class="status" id="status" role="status" data-state="pointer"><span class="status-dot"></span><span id="statusText">마우스나 손가락으로 겨울밤을 꾸며요</span></div><div class="stage-actions"><button id="stageSaveBtn" type="button" aria-label="작품 저장">⬇ 저장</button><button id="pauseBtn" aria-pressed="false">⏸ 멈춤</button><button id="fullBtn">⛶ 전체 화면</button></div></div>
+<div id="preview" class="preview" data-tracked="false" data-background="camera" hidden aria-label="손인식 확인용 카메라"><div class="preview-media"><video id="video" autoplay muted playsinline></video><canvas id="previewArt" width="320" height="180" aria-hidden="true"></canvas><canvas id="handSkeleton" width="640" height="360" aria-hidden="true"></canvas></div><div id="previewLabel" class="preview-label">손을 보여 주세요</div><button id="previewModeBtn" class="preview-mode" type="button" aria-pressed="false" aria-label="작품 배경으로 전환" title="작품 배경으로 전환">작품 배경</button></div><div class="color-palette palette-stage" role="group" aria-label="빛 색깔 선택"><div class="palette-current"><span>빛 색깔</span><b data-color-current aria-live="polite">하늘</b></div><div class="palette-swatches"><button type="button" class="swatch" style="--c:#ff6479" data-color="#ff6479" data-name="빨강" aria-pressed="false" aria-label="빨강" title="빨강 (1)"><span></span></button><button type="button" class="swatch" style="--c:#ff9c4d" data-color="#ff9c4d" data-name="주황" aria-pressed="false" aria-label="주황" title="주황 (2)"><span></span></button><button type="button" class="swatch" style="--c:#ffe052" data-color="#ffe052" data-name="노랑" aria-pressed="false" aria-label="노랑" title="노랑 (3)"><span></span></button><button type="button" class="swatch" style="--c:#51ed87" data-color="#51ed87" data-name="초록" aria-pressed="false" aria-label="초록" title="초록 (4)"><span></span></button><button type="button" class="swatch" style="--c:#56e6ff" data-color="#56e6ff" data-name="하늘" aria-pressed="true" aria-label="하늘" title="하늘 (5)"><span></span></button><button type="button" class="swatch" style="--c:#7898ff" data-color="#7898ff" data-name="파랑" aria-pressed="false" aria-label="파랑" title="파랑 (6)"><span></span></button><button type="button" class="swatch" style="--c:#bd88ff" data-color="#bd88ff" data-name="보라" aria-pressed="false" aria-label="보라" title="보라 (7)"><span></span></button><button type="button" class="swatch" style="--c:#ff91d8" data-color="#ff91d8" data-name="분홍" aria-pressed="false" aria-label="분홍" title="분홍 (8)"><span></span></button><button type="button" class="swatch" style="--c:#f6fbff" data-color="#f6fbff" data-name="하양" aria-pressed="false" aria-label="하양" title="하양 (9)"><span></span></button></div></div></section>
+<div class="controls"><div class="control-group" aria-label="그리기 효과"><span class="label">그리기</span><button class="effect" data-effect="light" aria-pressed="true">〰 빛 그리기</button><button class="effect" data-effect="star" aria-pressed="false">✦ 별빛</button><button class="effect" data-effect="snow" aria-pressed="false">❄ 눈꽃</button></div>
+<div class="color-palette palette-main" role="group" aria-label="빛 색깔 선택"><div class="palette-current"><span>빛 색깔</span><b data-color-current aria-live="polite">하늘</b></div><div class="palette-swatches"><button type="button" class="swatch" style="--c:#ff6479" data-color="#ff6479" data-name="빨강" aria-pressed="false" aria-label="빨강" title="빨강 (1)"><span></span></button><button type="button" class="swatch" style="--c:#ff9c4d" data-color="#ff9c4d" data-name="주황" aria-pressed="false" aria-label="주황" title="주황 (2)"><span></span></button><button type="button" class="swatch" style="--c:#ffe052" data-color="#ffe052" data-name="노랑" aria-pressed="false" aria-label="노랑" title="노랑 (3)"><span></span></button><button type="button" class="swatch" style="--c:#51ed87" data-color="#51ed87" data-name="초록" aria-pressed="false" aria-label="초록" title="초록 (4)"><span></span></button><button type="button" class="swatch" style="--c:#56e6ff" data-color="#56e6ff" data-name="하늘" aria-pressed="true" aria-label="하늘" title="하늘 (5)"><span></span></button><button type="button" class="swatch" style="--c:#7898ff" data-color="#7898ff" data-name="파랑" aria-pressed="false" aria-label="파랑" title="파랑 (6)"><span></span></button><button type="button" class="swatch" style="--c:#bd88ff" data-color="#bd88ff" data-name="보라" aria-pressed="false" aria-label="보라" title="보라 (7)"><span></span></button><button type="button" class="swatch" style="--c:#ff91d8" data-color="#ff91d8" data-name="분홍" aria-pressed="false" aria-label="분홍" title="분홍 (8)"><span></span></button><button type="button" class="swatch" style="--c:#f6fbff" data-color="#f6fbff" data-name="하양" aria-pressed="false" aria-label="하양" title="하양 (9)"><span></span></button></div></div>
+<div class="control-group"><button id="previewBtn" disabled aria-pressed="false">카메라 보기</button><button id="undoBtn" disabled>↶ 되돌리기</button><button id="resetBtn" class="danger">새 작품</button></div></div>
+<div class="guide" aria-label="손동작 안내"><div class="gesture" data-gesture="light"><span class="hand">👆</span><div><b>검지 하나</b><small>빛으로 그림 그리기</small></div></div><div class="gesture" data-gesture="star"><span class="hand">🖐️</span><div><b>손바닥 펼치기</b><small>별빛 뿌리기</small></div></div><div class="gesture" data-gesture="snow"><span class="hand">✌️</span><div><b>브이(V) 만들기</b><small>눈꽃 피우기</small></div></div><div class="gesture" data-gesture="idle"><span class="hand">✊</span><div><b>주먹 쥐기</b><small>잠시 멈추기</small></div></div></div>
+<details class="help"><summary>교사용 사용 안내</summary><p>손인식 시작을 누르고 카메라 권한을 허용하세요. 처음 손인식 모델을 불러올 때 인터넷이 필요합니다. 카메라 정면에서 손을 얼굴 앞이 아닌 가슴 높이로 펼치고 천천히 움직여 보세요. 카메라 화면의 맨 아래까지 손을 내리지 않아도 작품 아래쪽에 그릴 수 있어요. 검지 하나는 빛줄기, 브이(V)는 눈꽃, 펼친 손바닥은 별빛을 만들어요. 오른쪽 위 확인 창에서 손의 관절과 뼈대, 인식된 손의 개수를 확인할 수 있어요. 확인 창의 작품 배경 버튼을 누르면 실제 카메라 영상 대신 현재 겨울밤 작품을 배경으로 손 뼈대만 표시해요. 멈춤 상태에서도 손인식 확인 화면은 계속 움직입니다. 카메라 영상은 저장하거나 서버로 보내지 않으며, 완성한 겨울밤 작품만 PNG로 저장됩니다. 작품 저장을 누르고 이름을 입력하면 입력한 이름이 PNG 파일명에 포함됩니다. 빛 색깔은 화면의 색상 버튼 또는 키보드 숫자 1~9로 바꿀 수 있어요. 전체 화면에서는 왼쪽 아래의 색상 버튼을 사용하세요. 인식이 어렵다면 마우스·터치 모드로 계속 작품을 만들 수 있습니다. 새 작품을 누르면 기존 그림이 지워지니 먼저 저장하세요.</p></details>
+</main><div id="notice" class="notice" hidden role="status"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), qa=s=>Array.from(document.querySelectorAll(s));
+const canvas=$('art'),ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+const layer=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
+const bg=layer(),bc=bg.getContext('2d'),paint=layer(),pc=paint.getContext('2d');
+const TAU=Math.PI*2, clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+// The comfortable vertical range maps to the entire artwork. The camera view stays unmodified.
+const ART_Y_TOP=.08,ART_Y_BOTTOM=.82;
+const artY=y=>(y-ART_Y_TOP)/(ART_Y_BOTTOM-ART_Y_TOP);
+let seed=291; const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+function circle(c,x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();}
+function path(c,points,color){c.fillStyle=color;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill();}
+function glow(c,x,y,r,color,alpha=.7){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');c.save();c.globalAlpha=alpha;circle(c,x,y,r,g);c.restore();}
+function background(){
+ seed=291;
+ let sky=bc.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#060f29');sky.addColorStop(.42,'#172e53');sky.addColorStop(.76,'#547496');sky.addColorStop(1,'#a9c5dc');bc.fillStyle=sky;bc.fillRect(0,0,W,H);
+ glow(bc,800,535,670,'#7594bb',.35);
+ // Delicate aurora arcs frame the open sky.
+ bc.save();bc.globalCompositeOperation='screen';
+ for(let i=0;i<11;i++){bc.beginPath();bc.moveTo(-80,110+i*11);bc.bezierCurveTo(390,35+i*14,850,430+i*9,1700,100+i*12);bc.lineWidth=15+i*4;bc.strokeStyle='rgba(73,181,185,'+(0.010+i*.001)+')';bc.stroke();}
+ bc.restore();
+ for(let i=0;i<125;i++){const x=rand()*W,y=rand()*H*.66,r=rand()*1.8+.35;circle(bc,x,y,r,'rgba(211,233,255,'+(.18+rand()*.5)+')');}
+ // Moon, shaded luminous disc.
+ const mx=1280,my=158;glow(bc,mx,my,146,'#dce9ff',.24);glow(bc,mx,my,83,'#fff0c7',.36);let mg=bc.createRadialGradient(mx-15,my-18,3,mx,my,55);mg.addColorStop(0,'#fffceb');mg.addColorStop(.82,'#f0e6cf');mg.addColorStop(1,'#cccdd3');circle(bc,mx,my,54,mg);
+ bc.save();bc.beginPath();bc.arc(mx,my,53,0,TAU);bc.clip();for(let i=0;i<13;i++){const x=mx+(rand()-.5)*85,y=my+(rand()-.5)*85;glow(bc,x,y,rand()*17+7,'#b7b7bb',.14);}bc.restore();
+ // Distant mountain ranges.
+ path(bc,[[0,550],[115,460],[215,501],[375,348],[535,490],[659,400],[844,554],[1020,438],[1150,497],[1340,359],[1600,527],[1600,900],[0,900]],'#2b4566');
+ path(bc,[[288,439],[375,348],[475,440],[419,419],[386,390],[358,423],[336,406]],'#7490ad');
+ path(bc,[[1229,442],[1340,359],[1467,445],[1394,411],[1348,390],[1319,419],[1295,409]],'#849cb6');
+ path(bc,[[0,573],[123,507],[260,568],[432,477],[628,590],[828,495],[1025,590],[1190,482],[1390,575],[1600,476],[1600,900],[0,900]],'#395a78');
+ function fir(x,y,h,c,snow,rough=1){const half=h*.24;bc.fillStyle='#253e52';bc.fillRect(x-h*.022,y-h*.18,h*.044,h*.20);
+  for(let i=0;i<6;i++){let a=i/6,top=y-h+(i*h*.125),bot=top+h*(.28+.05*a),w=half*(.33+.76*a);let pts=[[x,top],[x+w*.39,top+(bot-top)*.57],[x+w*.32,top+(bot-top)*.62],[x+w,bot],[x+w*.3,bot-h*.012],[x,bot+h*.028],[x-w*.4,bot-h*.016],[x-w,bot],[x-w*.34,top+(bot-top)*.53]];path(bc,pts,c);
+   if(snow){let sw=w*(.65+rand()*.22);path(bc,[[x,top+h*.014],[x+sw*.63,top+(bot-top)*.66],[x+sw,bot-h*.035],[x+sw*.28,bot-h*.07],[x,bot-h*.035],[x-sw*.43,bot-h*.07],[x-sw,bot-h*.035],[x-sw*.46,top+(bot-top)*.56]],snow);}
+  }
+ }
+ for(let i=0;i<99;i++){let x=i*17+(rand()-.5)*19, y=620+rand()*35;fir(x,y,50+rand()*97,'#365875',i%3===0?'#5d7f9a':null);}
+ let g=bc.createLinearGradient(0,570,0,H);g.addColorStop(0,'#7996b2');g.addColorStop(.5,'#adc2d9');g.addColorStop(1,'#d0dfed');bc.fillStyle=g;bc.beginPath();bc.moveTo(0,643);bc.bezierCurveTo(390,565,525,708,860,645);bc.bezierCurveTo(1120,599,1330,590,1600,651);bc.lineTo(W,H);bc.lineTo(0,H);bc.fill();
+ bc.fillStyle='#92adc9';bc.beginPath();bc.moveTo(0,720);bc.bezierCurveTo(230,665,350,740,630,773);bc.bezierCurveTo(997,814,1240,689,1600,711);bc.lineTo(W,H);bc.lineTo(0,H);bc.fill();
+ bc.fillStyle='#bcd2e5';bc.beginPath();bc.moveTo(0,783);bc.bezierCurveTo(330,702,560,895,930,800);bc.bezierCurveTo(1180,735,1340,765,1600,771);bc.lineTo(W,H);bc.lineTo(0,H);bc.fill();
+ // Trees frame the picture; keep the middle spacious for the children.
+ [[45,775,427],[175,731,314],[291,706,210],[405,671,132],[1487,731,345],[1578,801,480],[1379,700,237],[1280,680,135]].forEach(([x,y,h],i)=>{bc.save();bc.globalAlpha=.19;bc.fillStyle='#466785';bc.beginPath();bc.ellipse(x+32,y+7,h*.24,h*.048,-.1,0,TAU);bc.fill();bc.restore();fir(x,y,h,i%2?'#1b4058':'#142f45',i%2?'#91aec3':'#b4cbdc');});
+ for(let i=0;i<270;i++){let x=rand()*W,y=640+rand()*260;circle(bc,x,y,.4+rand()*1.8,'rgba(244,250,255,'+(.10+rand()*.34)+')');}
+ // A dark foreground vignette and a soft moonlit snow horizon.
+ let v=bc.createRadialGradient(W/2,H*.43,180,W/2,H*.43,1020);v.addColorStop(0,'transparent');v.addColorStop(1,'rgba(3,13,33,.38)');bc.fillStyle=v;bc.fillRect(0,0,W,H);
+}
+background();
+let color='#56e6ff',effect='light',paused=false,mode='pointer',stream=null,detector=null,session=0,detectRAF=0,previewOn=false,tracks=[],pointerPoints=new Map(),particles=[],cursors=[],undo=[],lastCheckpoint=-Infinity,noticeTimer=0,artMarks=0;
+function setStatus(message,state='pointer'){if($('statusText').textContent!==message)$('statusText').textContent=message;if($('status').dataset.state!==state)$('status').dataset.state=state}
+function announce(message){$('notice').textContent=message;$('notice').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').hidden=true,3000)}
+function clearActive(){qa('.gesture').forEach(e=>e.classList.remove('active'))}
+function activeGesture(g){clearActive();const item=document.querySelector('[data-gesture="'+g+'"]');if(item)item.classList.add('active')}
+function checkpoint(force=false){const now=performance.now();if(!force&&now-lastCheckpoint<3500)return;lastCheckpoint=now;const copy=layer();copy.getContext('2d').drawImage(paint,0,0);undo.push({copy,artMarks});if(undo.length>8)undo.shift();$('undoBtn').disabled=false}
+function clearConnections(){pointerPoints.clear();tracks=[];cursors=[];clearActive()}
+function addParticle(x,y,col){if(particles.length>180)return;let angle=Math.random()*TAU,v=.4+Math.random()*2.1;particles.push({x,y,vx:Math.cos(angle)*v,vy:Math.sin(angle)*v-.3,life:1,r:1+Math.random()*3,col})}
+function light(a,b,col){pc.save();pc.lineCap='round';pc.lineJoin='round';pc.strokeStyle=col;pc.shadowColor=col;pc.shadowBlur=28*2/3;pc.globalAlpha=.92;pc.lineWidth=17*2/3;pc.beginPath();pc.moveTo(a.x,a.y);pc.lineTo(b.x,b.y);pc.stroke();pc.shadowBlur=8*2/3;pc.lineWidth=2.8*2/3;pc.globalAlpha=.92;pc.strokeStyle='#fffdf7';pc.stroke();pc.restore();if(Math.random()<.48)addParticle(b.x,b.y,col);artMarks++}
+function starShape(c,x,y,r,rot,col){c.save();c.translate(x,y);c.rotate(rot);c.shadowBlur=19;c.shadowColor=col;c.fillStyle=col;c.beginPath();for(let i=0;i<8;i++){let a=i*Math.PI/4-Math.PI/2,rr=i%2?r*.25:r;c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);}c.closePath();c.fill();c.shadowBlur=0;circle(c,0,0,Math.max(1,r*.14),'#fffdf4');c.restore();}
+function stars(x,y,col){for(let i=0;i<2;i++){let a=Math.random()*TAU,d=i===0?0:12+Math.random()*65,xx=x+Math.cos(a)*d,yy=y+Math.sin(a)*d;starShape(pc,xx,yy,i===0?19:4+Math.random()*12,Math.random()*.5,col);addParticle(xx,yy,col)}artMarks++}
+function flake(c,x,y,r,col){c.save();c.translate(x,y);c.rotate(Math.random()*TAU);c.strokeStyle=col;c.shadowColor=col;c.shadowBlur=10*2/3;c.lineCap='round';c.lineWidth=2.8*2/3;c.beginPath();for(let i=0;i<6;i++){let a=i*TAU/6,dx=Math.cos(a),dy=Math.sin(a);c.moveTo(0,0);c.lineTo(dx*r,dy*r);for(let s of [.53,.78]){for(let k of [-1,1]){let b=a+k*2.34;c.moveTo(dx*r*s,dy*r*s);c.lineTo(dx*r*s+Math.cos(b)*r*.28,dy*r*s+Math.sin(b)*r*.28)}}}c.stroke();c.shadowBlur=0;c.lineWidth=.57*2/3;c.strokeStyle='#fbfdff';c.stroke();c.restore()}
+function snow(x,y,col){flake(pc,x,y,(25+Math.random()*13)*4/9,col);addParticle(x,y,col);artMarks++}
+function applyEffect(kind,pos,prev,col){if(kind==='light'){let a=prev||{x:pos.x-.1,y:pos.y};light(a,pos,col)}else if(kind==='star')stars(pos.x,pos.y,col);else if(kind==='snow')snow(pos.x,pos.y,col)}
+function render(){ctx.clearRect(0,0,W,H);ctx.drawImage(bg,0,0);ctx.drawImage(paint,0,0);ctx.save();ctx.globalCompositeOperation='screen';for(let i=particles.length-1;i>=0;i--){let p=particles[i];if(!paused){p.x+=p.vx;p.y+=p.vy;p.life-=.035}if(p.life<=0){particles.splice(i,1);continue;}ctx.globalAlpha=p.life;glow(ctx,p.x,p.y,p.r*3,p.col,.8);circle(ctx,p.x,p.y,p.r,'#fffde8')}ctx.restore();if(!paused)for(let p of cursors){ctx.save();ctx.strokeStyle=p.col;ctx.shadowColor=p.col;ctx.shadowBlur=17;ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y,13,0,TAU);ctx.stroke();ctx.restore()}requestAnimationFrame(render)}
+requestAnimationFrame(render);
+function canvasPoint(e){const r=canvas.getBoundingClientRect(),scale=Math.min(r.width/W,r.height/H),left=r.left+(r.width-W*scale)/2,top=r.top+(r.height-H*scale)/2;return {x:clamp((e.clientX-left)/scale,0,W),y:clamp((e.clientY-top)/scale,0,H)}}
+canvas.addEventListener('pointerdown',e=>{if(mode!=='pointer'||paused||$('saveDialog').open||e.button>0)return;e.preventDefault();canvas.setPointerCapture(e.pointerId);checkpoint(true);const p=canvasPoint(e);pointerPoints.set(e.pointerId,{p,time:performance.now()});applyEffect(effect,p,null,color)});
+canvas.addEventListener('pointermove',e=>{const prev=pointerPoints.get(e.pointerId);if(!prev||paused||$('saveDialog').open||mode!=='pointer')return;e.preventDefault();const p=canvasPoint(e),now=performance.now(),dist=Math.hypot(prev.p.x-p.x,prev.p.y-p.y);if(effect==='light'||(dist>25&&now-prev.time>110)){applyEffect(effect,p,prev.p,color);pointerPoints.set(e.pointerId,{p,time:now})}});
+for(const evt of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(evt,e=>pointerPoints.delete(e.pointerId));
+qa('.effect').forEach(b=>b.addEventListener('click',()=>{effect=b.dataset.effect;qa('.effect').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));pointerPoints.clear();if(mode==='pointer')activeGesture(effect);else announce('손인식 중에는 손동작으로 효과가 바뀌어요')}));
+const colorButtons=qa('.swatch'),mainColorButtons=qa('.palette-main .swatch');
+function selectColor(next){
+ const chosen=mainColorButtons.find(b=>b.dataset.color===next);
+ if(!chosen)return;
+ const changed=color!==next;color=next;
+ colorButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.color===color)));
+ qa('[data-color-current]').forEach(el=>{el.textContent=chosen.dataset.name;el.style.setProperty('--selected',color)});
+ if(changed)clearConnections();
+}
+colorButtons.forEach(b=>b.addEventListener('click',()=>selectColor(b.dataset.color)));
+document.addEventListener('keydown',e=>{
+ if($('saveDialog').open||e.target?.matches?.('input,textarea,select,[contenteditable]')||e.ctrlKey||e.altKey||e.metaKey||e.repeat||!/^([1-9])$/.test(e.key))return;
+ const selected=mainColorButtons[Number(e.key)-1];if(selected){e.preventDefault();selectColor(selected.dataset.color)}
+});
+selectColor(color);
+$('pauseBtn').addEventListener('click',()=>{paused=!paused;clearConnections();$('pauseBtn').setAttribute('aria-pressed',String(paused));$('pauseBtn').textContent=paused?'▶ 계속하기':'⏸ 멈춤';setStatus(paused?'잠시 쉬어요 · 작품은 그대로 있어요':mode==='camera'?'손을 보여 주세요':mode==='loading'?'손인식 준비 중…':'마우스나 손가락으로 겨울밤을 꾸며요',paused?'pointer':mode==='camera'?'live':'pointer')});
+$('undoBtn').addEventListener('click',()=>{if(!undo.length)return;const last=undo.pop();pc.clearRect(0,0,W,H);pc.drawImage(last.copy,0,0);artMarks=last.artMarks;particles=[];clearConnections();$('undoBtn').disabled=!undo.length;lastCheckpoint=-Infinity;announce('마지막 그림을 되돌렸어요')});
+$('resetBtn').addEventListener('click',()=>{if(artMarks&&!confirm('지금까지 만든 빛 그림을 지우고 새 작품을 시작할까요?'))return;pc.clearRect(0,0,W,H);particles=[];undo=[];artMarks=0;clearConnections();lastCheckpoint=-Infinity;$('undoBtn').disabled=true;announce('새 겨울밤이 열렸어요')});
+const saveDialog=$('saveDialog'),artName=$('artName');
+function cleanArtName(value){return value.trim().replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').replace(/\s+/g,'_').replace(/^[. ]+|[. ]+$/g,'').slice(0,40)}
+function localTime(){const d=new Date(),pad=n=>String(n).padStart(2,'0');return pad(d.getHours())+pad(d.getMinutes())}
+function downloadArtwork(name){
+ const safeName=cleanArtName(name);if(!safeName)return;
+ const out=layer(),oc=out.getContext('2d');
+ oc.drawImage(bg,0,0);oc.drawImage(paint,0,0);
+ const filename='반짝이는_겨울밤_'+safeName+'_'+localTime()+'.png';
+ out.toBlob(blob=>{if(!blob){announce('저장이 되지 않았어요. 다시 시도해 주세요.');return;}const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);announce('작품 이미지 다운로드를 시작했어요')},'image/png');
+}
+function openSaveDialog(){
+ if(saveDialog.open)return;
+ clearConnections();
+ artName.value='';artName.setCustomValidity('');
+ if(typeof saveDialog.showModal==='function'){saveDialog.showModal();artName.focus();}
+ else{const name=window.prompt('작품을 만든 친구나 반 이름을 적어 주세요.','');if(name&&cleanArtName(name))downloadArtwork(name)}
+}
+$('saveBtn').addEventListener('click',openSaveDialog);
+$('stageSaveBtn').addEventListener('click',openSaveDialog);
+$('cancelSave').addEventListener('click',()=>saveDialog.close());
+artName.addEventListener('input',()=>artName.setCustomValidity(''));
+$('saveForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=cleanArtName(artName.value);
+ if(!name){artName.setCustomValidity('이름을 입력해 주세요.');artName.reportValidity();return}
+ artName.setCustomValidity('');downloadArtwork(name);saveDialog.close();
+});
+saveDialog.addEventListener('close',clearConnections);
+$('fullBtn').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if($('stage').requestFullscreen)await $('stage').requestFullscreen();else announce('브라우저의 전체화면 기능을 이용해 주세요')}catch{announce('브라우저에서 전체화면을 허용하지 않았어요')}});
+document.addEventListener('fullscreenchange',()=>{$('fullBtn').textContent=document.fullscreenElement?'⛶ 화면 나오기':'⛶ 전체 화면'});
+// The 21 hand landmarks use video coordinates. Both video and overlay are
+// mirrored identically in CSS, so the skeleton follows the child's own view.
+const HAND_LINKS=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+const handSkeleton=$('handSkeleton'),hc=handSkeleton.getContext('2d');
+const previewArt=$('previewArt'),pac=previewArt.getContext('2d');
+let previewBackground='camera',lastPreviewLandmarks=[];
+function drawPreviewArtwork(){
+ pac.clearRect(0,0,previewArt.width,previewArt.height);
+ pac.drawImage(bg,0,0,previewArt.width,previewArt.height);
+ pac.drawImage(paint,0,0,previewArt.width,previewArt.height);
+}
+function setPreviewBackground(next){
+ previewBackground=next==='art'?'art':'camera';
+ const art=previewBackground==='art',b=$('previewModeBtn');
+ $('preview').dataset.background=previewBackground;
+ b.textContent=art?'카메라':'작품 배경';
+ b.setAttribute('aria-label',art?'실제 카메라 영상으로 전환':'작품 배경으로 전환');
+ b.setAttribute('aria-pressed',String(art));
+ b.title=art?'실제 카메라 영상으로 전환':'작품 배경으로 전환';
+ drawHandPreview(lastPreviewLandmarks);
+}
+$('previewModeBtn').addEventListener('click',()=>setPreviewBackground(previewBackground==='camera'?'art':'camera'));
+function drawHandPreview(landmarks,video=$('video')){
+ lastPreviewLandmarks=landmarks;
+ const artwork=previewBackground==='art';
+ const w=artwork?640:video.videoWidth||640,h=artwork?360:video.videoHeight||360;
+ if(artwork&&previewOn)drawPreviewArtwork();
+ if(handSkeleton.width!==w)handSkeleton.width=w;
+ if(handSkeleton.height!==h)handSkeleton.height=h;
+ hc.clearRect(0,0,w,h);
+ const hands=landmarks.slice(0,2).filter(lm=>lm.length>=21);
+ const size=Math.min(w,h)/480;
+ hands.forEach((lm,i)=>{
+  const tint=i===0?'#52ff98':'#57dfff';
+  const xy=j=>[lm[j].x*w,(artwork?artY(lm[j].y):lm[j].y)*h];
+  hc.save();hc.lineJoin='round';hc.lineCap='round';
+  hc.beginPath();for(const [a,b] of HAND_LINKS){hc.moveTo(...xy(a));hc.lineTo(...xy(b));}
+  // Dark outline keeps the skeleton visible over bright clothing and skin.
+  hc.strokeStyle='#071829';hc.lineWidth=8*size;hc.stroke();
+  hc.strokeStyle=tint;hc.lineWidth=4*size;hc.stroke();
+  for(let j=0;j<21;j++){const [x,y]=xy(j),r=([4,8,12,16,20].includes(j)?5.7:4.3)*size;hc.beginPath();hc.arc(x,y,r,0,TAU);hc.fillStyle='#f7fffc';hc.fill();hc.strokeStyle='#123b43';hc.lineWidth=1.5*size;hc.stroke();}
+  hc.restore();
+ });
+ const label=hands.length?'손 '+hands.length+'개 인식 중':'손을 보여 주세요';
+ $('preview').dataset.tracked=String(hands.length>0);
+ if($('previewLabel').textContent!==label)$('previewLabel').textContent=label;
+}
+function showPreview(on){
+ previewOn=on&&mode==='camera';
+ $('preview').hidden=!previewOn;
+ $('previewBtn').setAttribute('aria-pressed',String(previewOn));
+ $('previewBtn').textContent=previewOn?'카메라 숨기기':'카메라 보기';
+ drawHandPreview([]);
+}
+$('previewBtn').addEventListener('click',()=>showPreview(!previewOn));
+// Finger angle and distance use normalized coordinates corrected for video aspect ratio.
+function gesture(lm,aspect=1){const p=i=>({x:lm[i].x*aspect,y:lm[i].y,z:(lm[i].z||0)*aspect}),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z),wrist=p(0);
+ const extended=(m,pip,dip,tip)=>{const a=p(m),b=p(pip),c=p(dip),d=p(tip);const u={x:a.x-b.x,y:a.y-b.y,z:a.z-b.z},v={x:d.x-b.x,y:d.y-b.y,z:d.z-b.z};const cos=(u.x*v.x+u.y*v.y+u.z*v.z)/(Math.hypot(u.x,u.y,u.z)*Math.hypot(v.x,v.y,v.z)||1);return cos<-.48&&dist(d,wrist)>dist(b,wrist)*1.13&&dist(d,a)>dist(c,a)*1.08};
+ const fingers=[extended(5,6,7,8),extended(9,10,11,12),extended(13,14,15,16),extended(17,18,19,20)];const count=fingers.filter(Boolean).length;return count>=4?'star':fingers[0]&&fingers[1]&&count===2?'snow':fingers[0]&&count===1?'light':'idle'}
+function point(lm,kind){const ids=kind==='light'?[8]:kind==='snow'?[8,12]:[0,5,9,13,17];let x=0,y=0;ids.forEach(i=>{x+=lm[i].x;y+=lm[i].y});return{x:clamp((1-x/ids.length)*W,0,W),y:clamp(artY(y/ids.length)*H,0,H)}}
+function processHands(landmarks,aspect,now){if(paused||saveDialog.open)return;const hands=landmarks.slice(0,2).map(lm=>({lm,kind:gesture(lm,aspect),p:point(lm,gesture(lm,aspect))}));let unused=tracks.slice(),next=[],recognized=[];
+ for(const h of hands){let best=-1,bestD=Infinity;unused.forEach((t,i)=>{let d=Math.hypot(t.p.x-h.p.x,t.p.y-h.p.y);if(d<bestD){bestD=d;best=i}});let t=best>=0&&bestD<350?unused.splice(best,1)[0]:{p:h.p,raw:h.kind,stable:'idle',frames:0,last:0,stamp:null,draw:null};if(t.raw===h.kind)t.frames++;else{t.raw=h.kind;t.frames=1;t.draw=null;t.stamp=null}if(t.frames>=3)t.stable=h.kind;else if(t.stable!==h.kind)t.stable='idle';
+ const p={x:t.p.x+(h.p.x-t.p.x)*.62,y:t.p.y+(h.p.y-t.p.y)*.62};t.p=p;const kind=t.stable;recognized.push(kind);
+ if(kind==='light'){checkpoint();if(t.draw&&Math.hypot(t.draw.x-p.x,t.draw.y-p.y)<220)applyEffect('light',p,t.draw,color);else applyEffect('light',p,null,color);t.draw=p}
+ else{t.draw=null;if(kind==='star'||kind==='snow'){const gap=kind==='snow'?300:230,dist=t.stamp?Math.hypot(t.stamp.x-p.x,t.stamp.y-p.y):Infinity;if(!t.stamp||((now-t.last)>gap&&dist>24)){checkpoint();applyEffect(kind,p,null,color);t.stamp=p;t.last=now}}else t.stamp=null}next.push(t)}
+ tracks=next;cursors=tracks.filter(t=>t.stable!=='idle').map(t=>({...t.p,col:color}));
+ const active=recognized.includes('snow')?'snow':recognized.includes('star')?'star':recognized.includes('light')?'light':'idle';activeGesture(active);setStatus(!hands.length?'카메라 앞에 손을 보여 주세요':active==='snow'?'❄ 브이 손으로 눈꽃을 만들어요!':active==='star'?'✦ 손바닥으로 별빛을 뿌려요!':active==='light'?'빛을 따라 그림을 그려요!':'검지, 브이, 손바닥을 보여 주세요','live');
+}
+let modelPromise=null;const BASE='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21';
+async function getDetector(){if(detector)return detector;if(!modelPromise)modelPromise=(async()=>{const {FilesetResolver,HandLandmarker}=await import(BASE+'/vision_bundle.mjs');const files=await FilesetResolver.forVisionTasks(BASE+'/wasm');return HandLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:'CPU'},runningMode:'VIDEO',numHands:2,minHandDetectionConfidence:.5,minHandPresenceConfidence:.5,minTrackingConfidence:.5})})().then(d=>detector=d).catch(e=>{modelPromise=null;throw e});return modelPromise}
+function stopCamera(message='마우스나 손가락으로 겨울밤을 꾸며요',state='pointer'){session++;cancelAnimationFrame(detectRAF);detectRAF=0;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('video').srcObject=null;mode='pointer';clearConnections();showPreview(false);$('previewBtn').disabled=true;$('cameraBtn').textContent='📷 손인식 시작';$('cameraBtn').classList.add('primary');$('pointerBtn').setAttribute('aria-pressed','true');setStatus(paused?'잠시 쉬어요 · 계속하기를 눌러 주세요':message,state)}
+async function startCamera(){if(mode==='camera'||mode==='loading'){stopCamera();return}if(!navigator.mediaDevices?.getUserMedia){setStatus('카메라 권한을 사용할 수 없어요 · 마우스 모드를 이용하세요','error');announce('Chrome 또는 Edge에서 파일을 열어 주세요.');return}
+ mode='loading';const id=++session;clearConnections();$('cameraBtn').textContent='✕ 손인식 취소';$('pointerBtn').setAttribute('aria-pressed','false');setStatus('카메라 사용 권한을 허용해 주세요…','pointer');
+ try{const local=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:360},aspectRatio:{ideal:16/9},facingMode:'user'},audio:false});if(id!==session){local.getTracks().forEach(t=>t.stop());return}stream=local;const video=$('video');video.srcObject=stream;await video.play();if(id!==session)return;setStatus('손인식 AI 준비 중… 잠시 기다려 주세요','pointer');
+ const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error('MODEL_TIMEOUT')),45000));const model=await Promise.race([getDetector(),timeout]);if(id!==session)return;mode='camera';$('cameraBtn').textContent='■ 손인식 종료';$('cameraBtn').classList.remove('primary');$('previewBtn').disabled=false;showPreview(true);setStatus(paused?'잠시 쉬어요 · 계속하기를 눌러 주세요':'카메라 앞에 손을 보여 주세요','live');local.getVideoTracks().forEach(t=>t.addEventListener('ended',()=>{if(id===session)stopCamera('카메라 연결이 끊겼어요 · 마우스로 계속 그려요','error')}));
+ let lastVideo=-1,lastTime=0;function loop(now){if(id!==session||mode!=='camera')return;if((!paused||previewOn)&&video.readyState>=2&&video.currentTime!==lastVideo&&now-lastTime>58){lastVideo=video.currentTime;lastTime=now;try{const result=model.detectForVideo(video,now),landmarks=result.landmarks||[];processHands(landmarks,video.videoWidth/(video.videoHeight||1),now);if(previewOn)drawHandPreview(landmarks,video)}catch(err){console.error(err);stopCamera('손인식에 문제가 생겼어요 · 마우스로 계속 그려요','error');return}}detectRAF=requestAnimationFrame(loop)}detectRAF=requestAnimationFrame(loop)
+ }catch(err){if(id!==session)return;console.error(err);const msg=err.name==='NotAllowedError'?'카메라 허용이 필요해요 · 마우스로 계속 그려요':err.name==='NotFoundError'?'연결된 카메라를 찾지 못했어요 · 마우스로 계속 그려요':'손인식을 시작하지 못했어요 · 인터넷과 카메라를 확인해 주세요';stopCamera(msg,'error')}}
+$('cameraBtn').addEventListener('click',startCamera);$('pointerBtn').addEventListener('click',()=>stopCamera());
+window.addEventListener('pagehide',()=>{if(stream)stream.getTracks().forEach(t=>t.stop())});document.addEventListener('visibilitychange',()=>{if(document.hidden&&(mode==='camera'||mode==='loading'))stopCamera('카메라가 꺼졌어요 · 손인식 시작을 다시 눌러 주세요')});
+</script></body></html>
